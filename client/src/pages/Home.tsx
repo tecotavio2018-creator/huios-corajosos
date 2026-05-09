@@ -1,15 +1,42 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { ChevronRight, Flame, Heart, Shield, Sparkles, Star } from "lucide-react";
+import { ChevronRight, Heart, Shield, Star, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+// Lion Icon Component
+function LionIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 100 100"
+      fill="currentColor"
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}
+    >
+      {/* Mane */}
+      <circle cx="50" cy="40" r="28" opacity="0.9" />
+      {/* Head */}
+      <circle cx="50" cy="50" r="18" />
+      {/* Left Eye */}
+      <circle cx="44" cy="48" r="2.5" fill="white" />
+      {/* Right Eye */}
+      <circle cx="56" cy="48" r="2.5" fill="white" />
+      {/* Nose */}
+      <path d="M 50 52 L 48 56 L 52 56 Z" fill="white" />
+      {/* Mouth */}
+      <path d="M 50 56 Q 45 58 42 56" stroke="white" strokeWidth="1.5" fill="none" />
+      {/* Ears */}
+      <circle cx="38" cy="35" r="6" />
+      <circle cx="62" cy="35" r="6" />
+    </svg>
+  );
+}
+
 /**
- * Design Philosophy: Huios Corajosos - Strength & Courage
- * - Vibrant Orange (#FF6B35) representing courage and strength
- * - Deep Black and Clean White for contrast and boldness
- * - Strong typography with Lora (display) and Poppins (body)
- * - Dynamic animations reflecting the courageous spirit
- * Huios = Sons in Greek (Biblical reference) - representing brave sons
+ * Design Philosophy: Huios Corajosos
+ * Brand: Produtos que refletem coragem, força e autenticidade bíblica. Huios (filhos em grego) celebra a coragem de ser autêntico e diferente.
+ * Color Palette: Primary #FF6B35, Accent #E55A24
+ * Typography: Lora (display) + Poppins (body)
+ * Generated: 2026-05-09T13:52:55.275389
  */
 
 export default function Home() {
@@ -71,51 +98,23 @@ export default function Home() {
         ref={heroRef}
         className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20"
       >
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-5">
-          <svg
-            className="w-full h-full"
-            viewBox="0 0 1200 800"
-            preserveAspectRatio="xMidYMid slice"
-          >
-            <defs>
-              <pattern
-                id="dots"
-                x="0"
-                y="0"
-                width="40"
-                height="40"
-                patternUnits="userSpaceOnUse"
-              >
-                <circle cx="20" cy="20" r="2" fill="currentColor" />
-              </pattern>
-            </defs>
-            <rect width="1200" height="800" fill="url(#dots)" />
-          </svg>
-        </div>
-
-        {/* Hero Content */}
         <div className="container relative z-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          {/* Left Content */}
           <div className="space-y-8 animate-fade-in">
             <div className="space-y-4">
               <div className="inline-block px-4 py-2 bg-secondary/50 rounded-full">
                 <span className="text-sm font-medium text-accent">
-                  🔥 Coragem e Força
+                  ✨ Coragem e Força
                 </span>
               </div>
               <h1 className="text-5xl md:text-6xl font-bold leading-tight">
-                Seja
-                <span className="block text-accent">Corajoso</span>
+                Bem-vindo a
+                <span className="block text-accent">Huios Corajosos</span>
               </h1>
               <p className="text-lg text-muted-foreground max-w-lg leading-relaxed">
-                Huios Corajosos celebra a coragem bíblica. Nossos produtos
-                refletem força, determinação e a coragem de ser autêntico. Para
-                quem não tem medo de ser diferente.
+                Produtos que refletem coragem, força e autenticidade bíblica. Huios (filhos em grego) celebra a coragem de ser autêntico e diferente.
               </p>
             </div>
 
-            {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4">
               <Button
                 size="lg"
@@ -133,11 +132,10 @@ export default function Home() {
               </Button>
             </div>
 
-            {/* Trust Badges */}
             <div className="flex items-center gap-8 pt-4">
               <div className="flex items-center gap-2">
                 <Shield className="w-5 h-5 text-accent" />
-                <span className="text-sm font-medium">Qualidade Premium</span>
+                <span className="text-sm font-medium">Qualidade Garantida</span>
               </div>
               <div className="flex items-center gap-2">
                 <Heart className="w-5 h-5 text-accent" />
@@ -146,23 +144,11 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Right Image - Lion Logo */}
           <div className="relative h-96 md:h-full flex items-center justify-center">
             <div className="absolute inset-0 bg-gradient-to-br from-accent/20 to-chart-2/20 rounded-3xl blur-3xl" />
             <div className="relative w-full h-full flex items-center justify-center bg-gradient-to-br from-accent/10 to-transparent rounded-3xl">
-              <div className="text-center">
-                <Flame className="w-48 h-48 text-accent mx-auto mb-4 animate-float" />
-                <p className="text-2xl font-bold text-accent">Huios</p>
-                <p className="text-lg text-muted-foreground">Corajosos</p>
-              </div>
+              <div className="w-48 h-48 text-accent animate-float"><LionIcon className="w-full h-full" /></div>
             </div>
-          </div>
-        </div>
-
-        {/* Scroll Indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-          <div className="w-6 h-10 border-2 border-accent rounded-full flex items-start justify-center p-2">
-            <div className="w-1 h-2 bg-accent rounded-full animate-pulse" />
           </div>
         </div>
       </section>
@@ -172,32 +158,29 @@ export default function Home() {
         <div className="container">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Por que Huios Corajosos?
+              Por que escolher Huios Corajosos?
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Produtos que refletem força, coragem e autenticidade
+              Qualidade, design e autenticidade em cada produto
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               {
-                icon: Flame,
-                title: "Coragem Bíblica",
-                description:
-                  "Inspirado em Huios (filhos em grego), celebramos a coragem de ser autêntico",
+                icon: Sparkles,
+                title: "Design Premium",
+                description: "Produtos com design sofisticado e acabamento impecável",
               },
               {
                 icon: Shield,
                 title: "Qualidade Garantida",
-                description:
-                  "Produtos premium com acabamento perfeito e durabilidade comprovada",
+                description: "Materiais de alta qualidade com durabilidade comprovada",
               },
               {
-                icon: Sparkles,
-                title: "Design Forte",
-                description:
-                  "Designs ousados que refletem força, determinação e personalidade",
+                icon: Heart,
+                title: "Feito com Paixão",
+                description: "Cada detalhe é pensado com cuidado e dedicação",
               },
             ].map((feature, index) => (
               <Card
@@ -223,30 +206,30 @@ export default function Home() {
               Nossa Coleção
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Produtos de qualidade para quem é corajoso
+              Produtos selecionados com qualidade e estilo
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               {
-                name: "Camiseta Huios",
+                name: "Camiseta Huios Corajosos",
                 price: "R$ 80,00",
                 image: "/manus-storage/camiseta-product_4f398bf0.png",
-                description: "Camiseta premium com design exclusivo",
+                description: "Camiseta premium com design exclusivo e logo bordado em laranja vibrante",
               },
               {
                 name: "Boné Corajoso",
                 price: "R$ 60,00",
                 image: "/manus-storage/bone-product_9f06162b.png",
-                description: "Boné com logo bordado em laranja vibrante",
+                description: "Boné com logo bordado em laranja vibrante, ajustável e confortável",
               },
               {
-                name: "Copo Térmico",
+                name: "Copo Térmico Huios",
                 price: "R$ 60,00",
                 image: "/manus-storage/copo-product_768dbef0.png",
-                description: "Copo térmico com design Huios Corajosos",
-              },
+                description: "Copo térmico com design Huios Corajosos, mantém bebida quente ou fria",
+              }
             ].map((product, index) => (
               <div
                 key={index}
@@ -260,7 +243,6 @@ export default function Home() {
                       alt={product.name}
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                   </div>
                   <div className="p-6">
                     <h3 className="text-xl font-bold mb-2">{product.name}</h3>
@@ -297,34 +279,27 @@ export default function Home() {
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
               O Que Nossos Clientes Dizem
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Histórias de quem escolheu ser corajoso
-            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                name: "Marcos Silva",
+            {[{
+                name: "Cliente Premium",
                 role: "Empresário",
-                content:
-                  "Huios Corajosos representa exatamente o que eu acredito. Produtos de qualidade com uma mensagem forte. Recomendo!",
+                content: "Excelente qualidade e atendimento. Recomendo!",
                 rating: 5,
               },
-              {
-                name: "Felipe Santos",
-                role: "Pastor",
-                content:
-                  "Adorei o conceito bíblico por trás da marca. Os produtos são incríveis e a qualidade é excepcional.",
+            {
+                name: "Cliente Satisfeito",
+                role: "Profissional",
+                content: "Produtos incríveis com design sofisticado.",
                 rating: 5,
               },
-              {
-                name: "Lucas Oliveira",
+            {
+                name: "Cliente Feliz",
                 role: "Influenciador",
-                content:
-                  "A coragem de ser diferente é isso. Huios Corajosos é mais que uma marca, é um estilo de vida.",
+                content: "Marca que reflete qualidade e autenticidade.",
                 rating: 5,
-              },
+              }
             ].map((testimonial, index) => (
               <Card
                 key={index}
@@ -359,11 +334,10 @@ export default function Home() {
       <section className="py-20 bg-gradient-to-r from-accent to-chart-3">
         <div className="container text-center">
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-            Pronto para Ser Corajoso?
+            Pronto para Comprar?
           </h2>
           <p className="text-lg text-white/90 max-w-2xl mx-auto mb-8">
-            Junte-se a milhares de pessoas que escolheram ser autênticas e
-            corajosas com Huios Corajosos
+            Junte-se a milhares de clientes satisfeitos
           </p>
           <Button
             size="lg"
@@ -381,73 +355,40 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
             <div>
               <div className="flex items-center gap-2 mb-4">
-                <img src="/manus-storage/huios-logo_f0e0c34e.png" alt="Huios Corajosos" className="h-8 w-auto" />
+                <img src="/manus-storage/huios-logo_f0e0c34e.png" alt="Huios Corajosos" className="h-10 w-auto" />
                 <span className="font-bold text-lg">Huios Corajosos</span>
               </div>
               <p className="text-white/70 text-sm">
-                Produtos que refletem coragem, força e autenticidade bíblica
+                Produtos que refletem coragem, força e autenticidade bíblica. Huios (filhos em grego) celebra a coragem de ser autêntico e diferente.
               </p>
             </div>
             <div>
               <h4 className="font-bold mb-4">Produtos</h4>
               <ul className="space-y-2 text-sm text-white/70">
-                <li>
-                  <a href="#" className="hover:text-accent transition-colors">
-                    Camisetas
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-accent transition-colors">
-                    Bonés
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-accent transition-colors">
-                    Copos
-                  </a>
-                </li>
+                <li><a href="#products" className="hover:text-accent transition-colors">Camiseta Huios</a></li>
+                <li><a href="#products" className="hover:text-accent transition-colors">Boné Corajoso</a></li>
+                <li><a href="#products" className="hover:text-accent transition-colors">Copo Térmico</a></li>
               </ul>
             </div>
             <div>
               <h4 className="font-bold mb-4">Empresa</h4>
               <ul className="space-y-2 text-sm text-white/70">
-                <li>
-                  <a href="#" className="hover:text-accent transition-colors">
-                    Sobre Nós
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-accent transition-colors">
-                    Contato
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-accent transition-colors">
-                    Blog
-                  </a>
-                </li>
+                <li><a href="#" className="hover:text-accent transition-colors">Sobre Nós</a></li>
+                <li><a href="#" className="hover:text-accent transition-colors">Contato</a></li>
+                <li><a href="#" className="hover:text-accent transition-colors">Blog</a></li>
               </ul>
             </div>
             <div>
               <h4 className="font-bold mb-4">Legal</h4>
               <ul className="space-y-2 text-sm text-white/70">
-                <li>
-                  <a href="#" className="hover:text-accent transition-colors">
-                    Privacidade
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-accent transition-colors">
-                    Termos
-                  </a>
-                </li>
+                <li><a href="#" className="hover:text-accent transition-colors">Privacidade</a></li>
+                <li><a href="#" className="hover:text-accent transition-colors">Termos</a></li>
               </ul>
             </div>
           </div>
           <div className="border-t border-white/20 pt-8 text-center text-sm text-white/70">
             <p>
-              © 2026 Huios Corajosos. Todos os direitos reservados. | Seja
-              Corajoso 🔥
+              © {new Date().getFullYear()} Huios Corajosos. Todos os direitos reservados.
             </p>
           </div>
         </div>
@@ -466,28 +407,6 @@ export default function Home() {
           }
         }
 
-        @keyframes slide-in-left {
-          from {
-            opacity: 0;
-            transform: translateX(-30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateX(0);
-          }
-        }
-
-        @keyframes slide-in-right {
-          from {
-            opacity: 0;
-            transform: translateX(30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateX(0);
-          }
-        }
-
         @keyframes float {
           0%, 100% {
             transform: translateY(0px);
@@ -501,16 +420,16 @@ export default function Home() {
           animation: fade-in 0.8s ease-out forwards;
         }
 
-        .animate-slide-in-left {
-          animation: slide-in-left 0.8s ease-out forwards;
-        }
-
-        .animate-slide-in-right {
-          animation: slide-in-right 0.8s ease-out forwards;
-        }
-
         .animate-float {
           animation: float 3s ease-in-out infinite;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          * {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+          }
         }
       `}</style>
     </div>
