@@ -1,14 +1,15 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { ChevronRight, Leaf, Shield, Sparkles, Star } from "lucide-react";
+import { ChevronRight, Flame, Heart, Shield, Sparkles, Star } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Design Philosophy: Warmth & Craftsmanship
- * - Warm terracotta, ochre, and sage palette
- * - Humanistic typography with Lora (display) and Poppins (body)
- * - Natural animations with gentle easing
- * - Artisanal aesthetic with organic shapes and patterns
+ * Design Philosophy: Huios Corajosos - Strength & Courage
+ * - Vibrant Orange (#FF6B35) representing courage and strength
+ * - Deep Black and Clean White for contrast and boldness
+ * - Strong typography with Lora (display) and Poppins (body)
+ * - Dynamic animations reflecting the courageous spirit
+ * Huios = Sons in Greek (Biblical reference) - representing brave sons
  */
 
 export default function Home() {
@@ -37,11 +38,11 @@ export default function Home() {
       >
         <div className="container flex items-center justify-between py-4 md:py-6">
           <div className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-accent to-chart-1 flex items-center justify-center">
-              <Sparkles className="w-5 h-5 text-white" />
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-accent to-chart-2 flex items-center justify-center">
+              <Flame className="w-5 h-5 text-white" />
             </div>
             <span className="text-xl font-bold text-foreground hidden sm:inline">
-              Artisan Alchemy
+              Huios Corajosos
             </span>
           </div>
           <div className="flex items-center gap-4">
@@ -58,7 +59,7 @@ export default function Home() {
               Depoimentos
             </a>
             <Button
-              className="bg-accent hover:bg-chart-2 text-white rounded-full px-6"
+              className="bg-accent hover:bg-chart-3 text-white rounded-full px-6"
               size="sm"
             >
               Comprar Agora
@@ -73,7 +74,7 @@ export default function Home() {
         className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20"
       >
         {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-10">
+        <div className="absolute inset-0 opacity-5">
           <svg
             className="w-full h-full"
             viewBox="0 0 1200 800"
@@ -101,18 +102,18 @@ export default function Home() {
           <div className="space-y-8 animate-fade-in">
             <div className="space-y-4">
               <div className="inline-block px-4 py-2 bg-secondary/50 rounded-full">
-                <span className="text-sm font-medium text-chart-3">
-                  ✨ Cuidados Artesanais Premium
+                <span className="text-sm font-medium text-accent">
+                  🔥 Coragem e Força
                 </span>
               </div>
               <h1 className="text-5xl md:text-6xl font-bold leading-tight">
-                Grooming de
-                <span className="block text-accent">Qualidade Superior</span>
+                Seja
+                <span className="block text-accent">Corajoso</span>
               </h1>
               <p className="text-lg text-muted-foreground max-w-lg leading-relaxed">
-                Produtos de cuidados masculinos formulados com ingredientes
-                naturais e técnicas artesanais. Cada produto é uma obra de arte
-                para sua rotina de beleza.
+                Huios Corajosos celebra a coragem bíblica. Nossos produtos
+                refletem força, determinação e a coragem de ser autêntico. Para
+                quem não tem medo de ser diferente.
               </p>
             </div>
 
@@ -120,7 +121,7 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row gap-4">
               <Button
                 size="lg"
-                className="bg-accent hover:bg-chart-2 text-white rounded-full px-8 group"
+                className="bg-accent hover:bg-chart-3 text-white rounded-full px-8 group"
               >
                 Explorar Coleção
                 <ChevronRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
@@ -138,23 +139,25 @@ export default function Home() {
             <div className="flex items-center gap-8 pt-4">
               <div className="flex items-center gap-2">
                 <Shield className="w-5 h-5 text-accent" />
-                <span className="text-sm font-medium">100% Natural</span>
+                <span className="text-sm font-medium">Qualidade Premium</span>
               </div>
               <div className="flex items-center gap-2">
-                <Leaf className="w-5 h-5 text-accent" />
-                <span className="text-sm font-medium">Eco-Friendly</span>
+                <Heart className="w-5 h-5 text-accent" />
+                <span className="text-sm font-medium">Feito com Paixão</span>
               </div>
             </div>
           </div>
 
-          {/* Right Image */}
+          {/* Right Image - Lion Logo */}
           <div className="relative h-96 md:h-full flex items-center justify-center">
-            <div className="absolute inset-0 bg-gradient-to-br from-chart-1/20 to-accent/20 rounded-3xl blur-3xl" />
-            <img
-              src="https://d2xsxph8kpxj0f.cloudfront.net/310519663522639478/mrHeL7zmyVXiaxKLBCCFmF/hero-banner-CnWzJb22quDghmjoqxcvLF.webp"
-              alt="Premium grooming products"
-              className="relative w-full h-full object-cover rounded-3xl shadow-2xl hover:shadow-3xl transition-shadow duration-300"
-            />
+            <div className="absolute inset-0 bg-gradient-to-br from-accent/20 to-chart-2/20 rounded-3xl blur-3xl" />
+            <div className="relative w-full h-full flex items-center justify-center bg-gradient-to-br from-accent/10 to-transparent rounded-3xl">
+              <div className="text-center">
+                <Flame className="w-48 h-48 text-accent mx-auto mb-4 animate-float" />
+                <p className="text-2xl font-bold text-accent">Huios</p>
+                <p className="text-lg text-muted-foreground">Corajosos</p>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -171,32 +174,32 @@ export default function Home() {
         <div className="container">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Por que Escolher Artisan Alchemy?
+              Por que Huios Corajosos?
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Cada detalhe importa quando se trata de cuidados pessoais
+              Produtos que refletem força, coragem e autenticidade
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               {
-                icon: Leaf,
-                title: "Ingredientes Naturais",
+                icon: Flame,
+                title: "Coragem Bíblica",
                 description:
-                  "Formulados com óleos essenciais e extratos botânicos puros",
+                  "Inspirado em Huios (filhos em grego), celebramos a coragem de ser autêntico",
               },
               {
                 icon: Shield,
-                title: "Qualidade Testada",
+                title: "Qualidade Garantida",
                 description:
-                  "Dermatologicamente testado e aprovado para todos os tipos de pele",
+                  "Produtos premium com acabamento perfeito e durabilidade comprovada",
               },
               {
                 icon: Sparkles,
-                title: "Artesanato Premium",
+                title: "Design Forte",
                 description:
-                  "Produção limitada com atenção aos mínimos detalhes",
+                  "Designs ousados que refletem força, determinação e personalidade",
               },
             ].map((feature, index) => (
               <Card
@@ -222,32 +225,29 @@ export default function Home() {
               Nossa Coleção
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Produtos cuidadosamente selecionados para sua rotina de grooming
+              Produtos de qualidade para quem é corajoso
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               {
-                name: "Beard Oil Premium",
-                price: "R$ 89,90",
-                image:
-                  "https://d2xsxph8kpxj0f.cloudfront.net/310519663522639478/mrHeL7zmyVXiaxKLBCCFmF/product-showcase-1-4fzHLMnX7iUaPA6pdLR7eB.webp",
-                description: "Óleo nutritivo para barba com aroma sofisticado",
+                name: "Camiseta Huios",
+                price: "R$ 80,00",
+                image: "/manus-storage/camiseta-product_4f398bf0.png",
+                description: "Camiseta premium com design exclusivo",
               },
               {
-                name: "Grooming Cream",
-                price: "R$ 79,90",
-                image:
-                  "https://d2xsxph8kpxj0f.cloudfront.net/310519663522639478/mrHeL7zmyVXiaxKLBCCFmF/lifestyle-grooming-SB9vqR6axDpshUFG4hBL2B.webp",
-                description: "Creme modelador com fixação natural",
+                name: "Boné Corajoso",
+                price: "R$ 60,00",
+                image: "/manus-storage/bone-product_9f06162b.png",
+                description: "Boné com logo bordado em laranja vibrante",
               },
               {
-                name: "Natural Ingredients Kit",
-                price: "R$ 149,90",
-                image:
-                  "https://d2xsxph8kpxj0f.cloudfront.net/310519663522639478/mrHeL7zmyVXiaxKLBCCFmF/ingredients-natural-KvwEz5XsapfBMaihoyoaJb.webp",
-                description: "Kit completo com ingredientes naturais",
+                name: "Copo Térmico",
+                price: "R$ 60,00",
+                image: "/manus-storage/copo-product_768dbef0.png",
+                description: "Copo térmico com design Huios Corajosos",
               },
             ].map((product, index) => (
               <div
@@ -275,7 +275,7 @@ export default function Home() {
                       </span>
                       <Button
                         size="sm"
-                        className="bg-accent hover:bg-chart-2 text-white rounded-full"
+                        className="bg-accent hover:bg-chart-3 text-white rounded-full"
                       >
                         Adicionar
                       </Button>
@@ -292,61 +292,51 @@ export default function Home() {
       <section
         ref={testimonialsRef}
         id="testimonials"
-        className="py-20 relative overflow-hidden"
+        className="py-20 bg-secondary/30"
       >
-        {/* Background Image */}
-        <div className="absolute inset-0 opacity-30">
-          <img
-            src="https://d2xsxph8kpxj0f.cloudfront.net/310519663522639478/mrHeL7zmyVXiaxKLBCCFmF/testimonial-background-URG8ZeukhJrH2RYacDmvTa.webp"
-            alt="background"
-            className="w-full h-full object-cover"
-          />
-        </div>
-
-        <div className="container relative z-10">
+        <div className="container">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
               O Que Nossos Clientes Dizem
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Experiências reais de homens que transformaram sua rotina de
-              grooming
+              Histórias de quem escolheu ser corajoso
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               {
-                name: "Carlos Silva",
+                name: "Marcos Silva",
                 role: "Empresário",
                 content:
-                  "Produtos incríveis! A qualidade é notável e o aroma é sofisticado. Recomendo para todos os homens que se importam com sua aparência.",
+                  "Huios Corajosos representa exatamente o que eu acredito. Produtos de qualidade com uma mensagem forte. Recomendo!",
                 rating: 5,
               },
               {
-                name: "Pedro Santos",
-                role: "Designer",
+                name: "Felipe Santos",
+                role: "Pastor",
                 content:
-                  "Finalmente encontrei produtos que realmente funcionam. Minha barba nunca esteve tão bem cuidada e hidratada.",
+                  "Adorei o conceito bíblico por trás da marca. Os produtos são incríveis e a qualidade é excepcional.",
                 rating: 5,
               },
               {
-                name: "João Oliveira",
-                role: "Advogado",
+                name: "Lucas Oliveira",
+                role: "Influenciador",
                 content:
-                  "A atenção aos detalhes é impressionante. Cada produto é uma experiência premium. Vale muito a pena investir.",
+                  "A coragem de ser diferente é isso. Huios Corajosos é mais que uma marca, é um estilo de vida.",
                 rating: 5,
               },
             ].map((testimonial, index) => (
               <Card
                 key={index}
-                className="p-8 bg-white/95 backdrop-blur-sm border-border hover:shadow-lg transition-all duration-300"
+                className="p-8 bg-white border-border hover:shadow-lg transition-all duration-300"
               >
                 <div className="flex items-center gap-1 mb-4">
                   {[...Array(testimonial.rating)].map((_, i) => (
                     <Star
                       key={i}
-                      className="w-5 h-5 fill-chart-1 text-chart-1"
+                      className="w-5 h-5 fill-accent text-accent"
                     />
                   ))}
                 </div>
@@ -368,14 +358,14 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-accent to-chart-2">
+      <section className="py-20 bg-gradient-to-r from-accent to-chart-3">
         <div className="container text-center">
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-            Pronto para Elevar Seu Grooming?
+            Pronto para Ser Corajoso?
           </h2>
           <p className="text-lg text-white/90 max-w-2xl mx-auto mb-8">
-            Junte-se a milhares de homens que já descobriram a qualidade
-            premium da Artisan Alchemy
+            Junte-se a milhares de pessoas que escolheram ser autênticas e
+            corajosas com Huios Corajosos
           </p>
           <Button
             size="lg"
@@ -393,11 +383,11 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
             <div>
               <div className="flex items-center gap-2 mb-4">
-                <Sparkles className="w-6 h-6 text-accent" />
-                <span className="font-bold text-lg">Artisan Alchemy</span>
+                <Flame className="w-6 h-6 text-accent" />
+                <span className="font-bold text-lg">Huios Corajosos</span>
               </div>
               <p className="text-white/70 text-sm">
-                Cuidados masculinos premium com ingredientes naturais
+                Produtos que refletem coragem, força e autenticidade bíblica
               </p>
             </div>
             <div>
@@ -405,17 +395,17 @@ export default function Home() {
               <ul className="space-y-2 text-sm text-white/70">
                 <li>
                   <a href="#" className="hover:text-accent transition-colors">
-                    Barba
+                    Camisetas
                   </a>
                 </li>
                 <li>
                   <a href="#" className="hover:text-accent transition-colors">
-                    Pele
+                    Bonés
                   </a>
                 </li>
                 <li>
                   <a href="#" className="hover:text-accent transition-colors">
-                    Cabelo
+                    Copos
                   </a>
                 </li>
               </ul>
@@ -458,8 +448,8 @@ export default function Home() {
           </div>
           <div className="border-t border-white/20 pt-8 text-center text-sm text-white/70">
             <p>
-              © 2026 Artisan Alchemy. Todos os direitos reservados. | Feito com
-              ❤️ para homens que se importam
+              © 2026 Huios Corajosos. Todos os direitos reservados. | Seja
+              Corajoso 🔥
             </p>
           </div>
         </div>
