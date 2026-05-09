@@ -146,8 +146,8 @@ export default function Home() {
 
           <div className="relative h-96 md:h-full flex items-center justify-center">
             <div className="absolute inset-0 bg-gradient-to-br from-accent/20 to-chart-2/20 rounded-3xl blur-3xl" />
-            <div className="relative w-full h-full flex items-center justify-center bg-gradient-to-br from-accent/10 to-transparent rounded-3xl">
-              <div className="w-48 h-48 text-accent animate-float"><LionIcon className="w-full h-full" /></div>
+            <div className="relative w-full h-full flex items-center justify-center bg-gradient-to-br from-accent/10 to-transparent rounded-3xl animate-fade-in">
+              <img src="/manus-storage/huios-logo_f0e0c34e.png" alt="Huios Corajosos" className="h-64 w-auto animate-float" />
             </div>
           </div>
         </div>
