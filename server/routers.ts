@@ -1,10 +1,13 @@
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
-import { publicProcedure, router } from "./_core/trpc";
+import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
+import { z } from "zod";
+import { createCheckoutSession } from "./stripe";
+import { getDb } from "./db";
+import { orders } from "../drizzle/schema";
 
 export const appRouter = router({
-    // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
   system: systemRouter,
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
@@ -17,12 +20,44 @@ export const appRouter = router({
     }),
   }),
 
-  // TODO: add feature routers here, e.g.
-  // todo: router({
-  //   list: protectedProcedure.query(({ ctx }) =>
-  //     db.getUserTodos(ctx.user.id)
-  //   ),
-  // }),
+  stripe: router({
+    createCheckoutSession: protectedProcedure
+      .input(z.object({
+        items: z.array(z.object({
+          productId: z.string(),
+          productName: z.string(),
+          quantity: z.number().min(1),
+          priceInCents: z.number().min(1),
+        })),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        const origin = ctx.req.headers.origin || "https://yourdomain.com";
+        
+        const session = await createCheckoutSession({
+          userId: ctx.user.id,
+          userEmail: ctx.user.email || "",
+          userName: ctx.user.name || "Cliente",
+          items: input.items,
+          successUrl: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
+          cancelUrl: `${origin}/checkout/cancel`,
+        });
+
+        // Create order record
+        const db = await getDb();
+        if (db) {
+          const totalAmount = input.items.reduce((sum, item) => sum + (item.priceInCents * item.quantity), 0);
+          await db.insert(orders).values({
+            userId: ctx.user.id,
+            stripeSessionId: session.id,
+            totalAmount,
+            currency: "BRL",
+            status: "pending",
+          });
+        }
+
+        return { checkoutUrl: session.url };
+      }),
+  }),
 });
 
 export type AppRouter = typeof appRouter;

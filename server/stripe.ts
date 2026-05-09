@@ -2,7 +2,7 @@ import Stripe from "stripe";
 import { ENV } from "./_core/env";
 
 export const stripe = new Stripe(ENV.stripeSecretKey, {
-  apiVersion: "2024-12-18.acacia",
+  apiVersion: "2026-04-22.dahlia",
 });
 
 export interface CheckoutSessionParams {

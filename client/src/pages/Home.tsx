@@ -3,6 +3,9 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ChevronRight, Heart, Shield, Star, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { trpc } from "@/lib/trpc";
+import { toast } from "sonner";
+import { getLoginUrl } from "@/const";
 
 // Lion Icon Component
 function LionIcon(props: React.SVGProps<SVGSVGElement>) {
@@ -41,14 +44,42 @@ function LionIcon(props: React.SVGProps<SVGSVGElement>) {
  */
 
 export default function Home() {
-  // The userAuth hooks provides authentication state
-  // To implement login/logout functionality, simply call logout() or redirect to getLoginUrl()
-  let { user, loading, error, isAuthenticated, logout } = useAuth();
+  const { isAuthenticated } = useAuth();
+  const createCheckout = trpc.stripe.createCheckoutSession.useMutation();
 
   const [isScrolled, setIsScrolled] = useState(false);
   const heroRef = useRef<HTMLDivElement>(null);
   const productsRef = useRef<HTMLDivElement>(null);
   const testimonialsRef = useRef<HTMLDivElement>(null);
+
+  const handleBuyProduct = async (productId: string, productName: string, priceInCents: number) => {
+    if (!isAuthenticated) {
+      window.location.href = getLoginUrl();
+      return;
+    }
+
+    try {
+      toast.loading("Redirecionando para checkout...");
+      const result = await createCheckout.mutateAsync({
+        items: [{
+          productId,
+          productName,
+          quantity: 1,
+          priceInCents,
+        }],
+      });
+
+      if (result.checkoutUrl) {
+        window.open(result.checkoutUrl, "_blank");
+        toast.dismiss();
+        toast.success("Checkout aberto em uma nova aba!");
+      }
+    } catch (error) {
+      toast.dismiss();
+      toast.error("Erro ao criar checkout. Tente novamente.");
+      console.error("Checkout error:", error);
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -261,8 +292,18 @@ export default function Home() {
                       <Button
                         size="sm"
                         className="bg-accent hover:bg-chart-3 text-white rounded-full"
+                        onClick={() => {
+                          const priceMap: Record<string, number> = {
+                            "Camiseta Huios Corajosos": 8000,
+                            "Boné Corajoso": 6000,
+                            "Copo Térmico Huios": 6000,
+                          };
+                          const productId = product.name.toLowerCase().replace(/\s+/g, "_");
+                          handleBuyProduct(productId, product.name, priceMap[product.name] || 6000);
+                        }}
+                        disabled={createCheckout.isPending}
                       >
-                        Adicionar
+                        {createCheckout.isPending ? "Processando..." : "Adicionar"}
                       </Button>
                     </div>
                   </div>
