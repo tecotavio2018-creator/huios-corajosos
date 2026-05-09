@@ -38,9 +38,7 @@ export default function Home() {
       >
         <div className="container flex items-center justify-between py-4 md:py-6">
           <div className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-accent to-chart-2 flex items-center justify-center">
-              <Flame className="w-5 h-5 text-white" />
-            </div>
+            <img src="/manus-storage/huios-logo_f0e0c34e.png" alt="Huios Corajosos" className="h-10 w-auto" />
             <span className="text-xl font-bold text-foreground hidden sm:inline">
               Huios Corajosos
             </span>
@@ -383,7 +381,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
             <div>
               <div className="flex items-center gap-2 mb-4">
-                <Flame className="w-6 h-6 text-accent" />
+                <img src="/manus-storage/huios-logo_f0e0c34e.png" alt="Huios Corajosos" className="h-8 w-auto" />
                 <span className="font-bold text-lg">Huios Corajosos</span>
               </div>
               <p className="text-white/70 text-sm">
